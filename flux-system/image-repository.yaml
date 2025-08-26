@@ -1,0 +1,8 @@
+apiVersion: image.toolkit.fluxcd.io/v1beta2
+kind: ImageRepository
+metadata:
+  name: flask-app
+  namespace: flux-system
+spec:
+  image: 813274479812.dkr.ecr.eu-central-1.amazonaws.com/legacy-ecommerce-app
+  interval: 1m0s
