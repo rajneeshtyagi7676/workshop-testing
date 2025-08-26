@@ -1,7 +1,7 @@
 apiVersion: image.toolkit.fluxcd.io/v1beta1
 kind: ImageUpdateAutomation
 metadata:
-  name: flask-app
+  name: testingworkshop
   namespace: flux-system
 spec:
   interval: 1m
@@ -14,12 +14,11 @@ spec:
         branch: main
     commit:
       author:
-        email: fluxcdbot@users.noreply.github.com
-        name: fluxcdbot
-      messageTemplate: |
-        Automated image update to {{range .Updated.Images}}{{.}}{{end}}
-        
-        [ci skip]
+        email: fluxcd@users.noreply.github.com
+        name: fluxcd
+      messageTemplate: 'Update image to {{range .Updated.Images}}{{.}}{{end}}'
+    push:
+      branch: main
   update:
-    path: "./manifests"
+    path: ./gitops/flask-app
     strategy: Setters

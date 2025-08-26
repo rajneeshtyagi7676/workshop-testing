@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: flask-app
-        image: <repository>:latest
+        image: 813274479812.dkr.ecr.eu-central-1.amazonaws.com/legacy-ecommerce-app:latest # {"$imagepolicy": "flux-system:testingworkshop"}
         ports:
         - containerPort: 8000
         env:
